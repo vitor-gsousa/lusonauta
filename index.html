@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lusonauta</title>
+    <meta name="description" content="Lusonauta - Exploração e aventura em português">
+    <meta name="keywords" content="Lusonauta, exploração, aventura, português, enforcado">
+    <meta name="author" content="Lusonauta Team">
+
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="Lusonauta">
+    <meta property="og:description" content="Lusonauta - Exploração e aventura em português">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://www.lusonauta.com">
+    <meta property="og:image" content="http://www.lusonauta.com/images/og-image.jpg">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- top navbar -->
+    <nav>
+        <ul>
+            <li><a href="#games">Jogos</a></li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#contact">Contato</a></li>
+        </ul>
+    </nav>
+    <header>
+        <h1>Bem-vindo ao Lusonauta</h1>
+        <p>Explora os jogos clássicos e aventura-te em português.</p>
+    </header>
+    <main>
+        <section id="games">
+            <h2>Nossos Jogos</h2>
+            <p style="color: #666; margin-bottom: 40px;">Escolha um jogo e divirta-se jogando em português!</p>
+            
+            <div class="games-grid">
+                <div class="game-card" onclick="openGameModal()">
+                    <div class="game-card-icon">🎭</div>
+                    <h3 class="game-card-title">O Enforcado</h3>
+                    <p class="game-card-description">Adivinhe palavras em português letra por letra. Um clássico que nunca sai de moda!</p>
+                    <div class="game-card-info">
+                        <span class="game-card-difficulty">Dificuldade: Média</span>
+                    </div>
+                    <button class="game-card-btn">Jogar Agora</button>
+                </div>
+            </div>
+        </section>
+        <section id="about">
+            <h2>Sobre Nós</h2>
+            <p>Lusonauta é dedicado a trazer as melhores experiências de exploração e aventura para falantes de português. O Enforcado é um dos nossos jogos clássicos favoritos, agora disponível em português com palavras autênticas da língua portuguesa.</p>
+        </section>
+        <section id="contact">
+            <h2>Contato</h2>
+            <p>Entre em contato conosco através do email: contato@lusonauta.com</p>
+        </section>
+    </main>
+
+    <!-- Modal do Jogo -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGameModal()">&times;</button>
+            <div class="modal-header">
+                <h2>O Enforcado</h2>
+            </div>
+            <div class="modal-body">
+                <div class="game-container">
+                    <div class="hangman-section">
+                        <div class="hangman-drawing" id="hangmanStage">🎭</div>
+                    </div>
+
+                    <div class="game-section">
+                        <div class="message playing" id="message"></div>
+                        <div class="word-display" id="wordDisplay">_ _ _ _ _ _</div>
+
+                        <div class="stats">
+                            <div class="stat">
+                                <div class="stat-label">Tentativas Restantes</div>
+                                <div class="stat-value" id="attemptsLeft">6</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-label">Categoria</div>
+                                <div class="stat-value" id="category">Animais</div>
+                            </div>
+                        </div>
+
+                        <div class="guessed-letters">
+                            <div class="guessed-letters-label">Letras Adivinhadas:</div>
+                            <div class="guessed-letters-content" id="guessedLetters">-</div>
+                        </div>
+
+                        <div class="alphabet" id="alphabet"></div>
+
+                        <div class="hint-display" id="hintDisplay"></div>
+
+                        <div class="controls">
+                            <button class="reset-btn" onclick="initGame()">Novo Jogo</button>
+                            <button class="hint-btn" id="hintBtn" onclick="useHint()">Dica</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Lusonauta. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
